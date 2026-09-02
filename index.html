@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محفظة العقارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    color-scheme: light;
+    --page:        #faf6ee;
+    --card:        #ffffff;
+    --card-alt:    #fbf7ee;
+    --ink-1:       #201c14;
+    --ink-2:       #5c5545;
+    --ink-3:       #9a9280;
+    --border:      rgba(32,28,20,0.11);
+    --border-2:    rgba(32,28,20,0.07);
+    --gold:        #a8781f;
+    --gold-ink:    #7a5714;
+    --gold-soft:   #f4e6c6;
+    --teal:        #1e3a3c;
+    --teal-soft:   #e7eeee;
+
+    --rent:        #2a78d6;
+    --rent-soft:   #e3edfa;
+    --maint:       #eda100;
+    --maint-soft:  #fbecd2;
+    --profit:      #1baf7a;
+    --profit-soft: #e1f3ea;
+    --overdue:     #e34948;
+    --overdue-soft:#fbe4e2;
+
+    --grid-line:   #e7e2d5;
+    --shadow:      0 1px 2px rgba(32,28,20,0.06), 0 8px 24px -16px rgba(32,28,20,0.25);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --page:        #14120e;
+      --card:        #1c1913;
+      --card-alt:    #201d16;
+      --ink-1:       #f6f1e4;
+      --ink-2:       #cbc2ab;
+      --ink-3:       #8f8770;
+      --border:      rgba(246,241,228,0.12);
+      --border-2:    rgba(246,241,228,0.07);
+      --gold:        #dcab48;
+      --gold-ink:    #f0c876;
+      --gold-soft:   #392c14;
+      --teal:        #b8d3d2;
+      --teal-soft:   #1c2e2e;
+
+      --rent:        #3987e5;
+      --rent-soft:   #1b2c40;
+      --maint:       #c98500;
+      --maint-soft:  #3a2c0f;
+      --profit:      #199e70;
+      --profit-soft: #10301f;
+      --overdue:     #e66767;
+      --overdue-soft:#3a1c1a;
+
+      --grid-line:   #302b21;
+      --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -16px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --page:        #14120e;
+    --card:        #1c1913;
+    --card-alt:    #201d16;
+    --ink-1:       #f6f1e4;
+    --ink-2:       #cbc2ab;
+    --ink-3:       #8f8770;
+    --border:      rgba(246,241,228,0.12);
+    --border-2:    rgba(246,241,228,0.07);
+    --gold:        #dcab48;
+    --gold-ink:    #f0c876;
+    --gold-soft:   #392c14;
+    --teal:        #b8d3d2;
+    --teal-soft:   #1c2e2e;
+
+    --rent:        #3987e5;
+    --rent-soft:   #1b2c40;
+    --maint:       #c98500;
+    --maint-soft:  #3a2c0f;
+    --profit:      #199e70;
+    --profit-soft: #10301f;
+    --overdue:     #e66767;
+    --overdue-soft:#3a1c1a;
+
+    --grid-line:   #302b21;
+    --shadow:      0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -16px rgba(0,0,0,0.6);
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    background: var(--page);
+    color: var(--ink-1);
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+  }
+  h1,h2,h3, .display{
+    font-family: "El Messiri", "IBM Plex Sans Arabic", sans-serif;
+    text-wrap: balance;
+  }
+  .num{ font-variant-numeric: tabular-nums; }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* ---------- Header ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    flex-wrap: wrap;
+    padding-bottom: 22px; margin-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:42px; height:42px; border-radius:11px;
+    background: linear-gradient(155deg, var(--gold) 0%, var(--gold-ink) 100%);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    box-shadow: var(--shadow);
+  }
+  .brand-mark svg{ width:22px; height:22px; }
+  .brand h1{ font-size: 1.5rem; font-weight:700; margin:0; line-height:1.1; }
+  .brand p{ margin: 3px 0 0; color: var(--ink-2); font-size: 0.85rem; }
+
+  .search{
+    display:flex; align-items:center; gap:8px;
+    background: var(--card); border:1px solid var(--border);
+    border-radius: 10px; padding: 9px 14px; min-width: 240px;
+    box-shadow: var(--shadow);
+  }
+  .search svg{ width:16px; height:16px; color: var(--ink-3); flex-shrink:0; }
+  .search input{
+    border:none; outline:none; background:transparent; color:var(--ink-1);
+    font: inherit; width:100%; font-size:0.9rem;
+  }
+  .search input::placeholder{ color: var(--ink-3); }
+
+  /* ---------- KPI strip ---------- */
+  .kpi-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:14px;
+    margin-bottom: 30px;
+  }
+  @media (max-width: 760px){ .kpi-grid{ grid-template-columns: repeat(2,1fr); } }
+  .kpi{
+    background: var(--card); border:1px solid var(--border); border-radius:14px;
+    padding: 18px 18px 16px; box-shadow: var(--shadow);
+    border-inline-start: 4px solid var(--tone);
+  }
+  .kpi .lbl{ display:flex; align-items:center; gap:8px; color: var(--ink-2); font-size:0.82rem; font-weight:600; }
+  .kpi .lbl .dot{ width:9px; height:9px; border-radius:50%; background:var(--tone); flex-shrink:0; }
+  .kpi .val{ margin-top:10px; font-size:1.55rem; font-weight:700; font-family:"El Messiri",sans-serif; }
+  .kpi .val small{ font-size:0.9rem; font-weight:500; color: var(--ink-2); margin-inline-start:3px; }
+  .kpi .sub{ margin-top:4px; font-size:0.76rem; color: var(--ink-3); }
+
+  /* ---------- Section headers ---------- */
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .section-head h2{ font-size:1.15rem; font-weight:700; margin:0; }
+  .section-head .hint{ font-size:0.8rem; color:var(--ink-3); }
+
+  .legend{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  .legend .item{ display:flex; align-items:center; gap:7px; font-size:0.82rem; color:var(--ink-2); font-weight:500; }
+  .legend .swatch{ width:11px; height:11px; border-radius:3px; }
+
+  /* ---------- Overview chart ---------- */
+  .overview{
+    background: var(--card); border:1px solid var(--border); border-radius:16px;
+    padding: 22px; margin-bottom: 34px; box-shadow: var(--shadow);
+  }
+  .chart-scroll{ overflow-x:auto; }
+  .chart{
+    display:flex; align-items:flex-end; gap:26px; min-width:560px;
+    height: 190px; position:relative;
+    padding-inline-start: 46px;
+    background-image: repeating-linear-gradient(to top, var(--grid-line) 0, var(--grid-line) 1px, transparent 1px, transparent 25%);
+    background-position: 0 -1px;
+  }
+  .chart .axis-labels{
+    position:absolute; inset-inline-start:0; top:0; bottom:0; width:44px;
+    display:flex; flex-direction:column-reverse; justify-content:space-between;
+    font-size:0.66rem; color:var(--ink-3); text-align:end; padding-inline-end:8px;
+  }
+  .chart-group{ display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; flex:1; min-width:78px; }
+  .bars{ display:flex; align-items:flex-end; gap:3px; height:100%; }
+  .bar{
+    width:14px; border-radius:4px 4px 0 0; background: var(--bar-color);
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .bar:hover{ filter:brightness(1.08); transform:scaleY(1.01); }
+  .group-label{ margin-top:10px; font-size:0.78rem; font-weight:600; color:var(--ink-1); text-align:center; }
+
+  .stat-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip{
+    display:flex; align-items:center; gap:6px;
+    background: var(--tone-soft); color: var(--ink-1);
+    border-radius: 999px; padding: 5px 11px 5px 9px; font-size:0.76rem; font-weight:600;
+  }
+  .chip .dot{ width:8px; height:8px; border-radius:50%; background:var(--tone); flex-shrink:0; }
+  .chip b{ font-weight:700; }
+
+  /* ---------- Buildings ---------- */
+  .buildings{ display:flex; flex-direction:column; gap:16px; }
+  .building{
+    background: var(--card); border:1px solid var(--border); border-radius:16px;
+    box-shadow: var(--shadow); overflow:hidden;
+  }
+  .building > summary{
+    list-style:none; cursor:pointer; padding: 18px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .building > summary::-webkit-details-marker{ display:none; }
+  .building > summary:focus-visible{ outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 10px; }
+
+  .b-id{ display:flex; align-items:center; gap:12px; }
+  .b-icon{
+    width:40px; height:40px; border-radius:10px; background: var(--teal-soft); color: var(--teal);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .b-icon svg{ width:20px; height:20px; }
+  .b-name{ font-weight:700; font-size:1.02rem; }
+  .b-addr{ color:var(--ink-3); font-size:0.78rem; margin-top:2px; }
+
+  .b-meta{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .b-units{ font-size:0.78rem; color:var(--ink-2); background:var(--card-alt); border:1px solid var(--border-2); padding:4px 10px; border-radius:999px; }
+  .chevron{ width:18px; height:18px; color:var(--ink-3); transition: transform .18s ease; flex-shrink:0; }
+  .building[open] .chevron{ transform: rotate(180deg); }
+
+  .b-body{ padding: 4px 20px 22px; border-top:1px solid var(--border-2); }
+  .b-body .mini-chart{ padding-top:18px; }
+
+  table.units{ width:100%; border-collapse:collapse; margin-top:18px; font-size:0.86rem; }
+  table.units caption{ text-align:start; font-size:0.78rem; color:var(--ink-3); margin-bottom:8px; }
+  table.units th{
+    text-align:start; color:var(--ink-3); font-weight:600; font-size:0.72rem;
+    letter-spacing:0.02em; padding:0 10px 8px; border-bottom:1px solid var(--border);
+  }
+  table.units td{ padding:10px 10px; border-bottom:1px solid var(--border-2); }
+  table.units tr:last-child td{ border-bottom:none; }
+  table.units td.num, table.units th.num{ text-align:start; }
+
+  .status{
+    display:inline-flex; align-items:center; gap:5px; font-size:0.76rem; font-weight:700;
+    padding:4px 9px; border-radius:999px;
+  }
+  .status svg{ width:12px; height:12px; }
+  .status.paid{ background: var(--profit-soft); color: var(--profit); }
+  .status.overdue{ background: var(--overdue-soft); color: var(--overdue); }
+
+  .empty{ text-align:center; padding:50px 20px; color:var(--ink-3); font-size:0.9rem; display:none; }
+  .wrap.no-results .buildings{ display:none; }
+  .wrap.no-results .empty{ display:block; }
+
+  .table-scroll{ overflow-x:auto; }
+
+  @media (prefers-reduced-motion: reduce){
+    .bar, .chevron, .status{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-7h6v7"/><path d="M9 12h.01M15 12h.01M9 8.5h.01M15 8.5h.01"/></svg>
+      </div>
+      <div>
+        <h1>محفظة العقارات</h1>
+        <p>متابعة الإيجارات والصيانة والمتأخرات لكل مبنى وشقة</p>
+      </div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="ابحث عن مبنى، حي، أو مستأجر…" autocomplete="off">
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="overview">
+    <div class="section-head">
+      <h2>مقارنة المباني</h2>
+      <span class="hint">المبالغ بالريال السعودي لكل مبنى</span>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="chart-scroll">
+      <div class="chart" id="overviewChart"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>المباني والشقق</h2>
+      <span class="hint" id="buildingCount"></span>
+    </div>
+    <div class="buildings" id="buildingsList"></div>
+    <p class="empty" id="emptyState">لا توجد نتائج مطابقة للبحث</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const SAR = n => n.toLocaleString('en-US') + ' ر.س';
+
+  const buildings = [
+    { name:'برج الياسمين', area:'حي العليا، الرياض', units:[
+      { no:'101', tenant:'سالم الدوسري', rent:3200, status:'paid', maint:150 },
+      { no:'102', tenant:'نورة القحطاني', rent:2800, status:'paid', maint:150 },
+      { no:'103', tenant:'فهد العتيبي', rent:3500, status:'overdue', maint:180 },
+      { no:'104', tenant:'هند المطيري', rent:3000, status:'paid', maint:150 },
+      { no:'105', tenant:'عبدالله الشمري', rent:4200, status:'paid', maint:220 },
+      { no:'106', tenant:'ريم الحربي', rent:2900, status:'overdue', maint:150 },
+    ]},
+    { name:'عمارة النخيل', area:'حي الملقا، الرياض', units:[
+      { no:'201', tenant:'خالد الغامدي', rent:3800, status:'paid', maint:200 },
+      { no:'202', tenant:'منيرة السبيعي', rent:3600, status:'paid', maint:190 },
+      { no:'203', tenant:'تركي البقمي', rent:4000, status:'overdue', maint:210 },
+      { no:'204', tenant:'لطيفة الزهراني', rent:3400, status:'paid', maint:180 },
+      { no:'205', tenant:'ماجد العنزي', rent:3900, status:'paid', maint:200 },
+    ]},
+    { name:'مجمع الفردوس', area:'حي الروضة، جدة', units:[
+      { no:'301', tenant:'سارة الحارثي', rent:2600, status:'paid', maint:130 },
+      { no:'302', tenant:'يوسف الجهني', rent:2400, status:'paid', maint:120 },
+      { no:'303', tenant:'عبير آل سعيد', rent:2800, status:'overdue', maint:140 },
+      { no:'304', tenant:'بندر القرني', rent:2500, status:'paid', maint:130 },
+    ]},
+    { name:'برج الزيتون', area:'حي النرجس، الرياض', units:[
+      { no:'401', tenant:'نايف الرشيدي', rent:4500, status:'paid', maint:250 },
+      { no:'402', tenant:'جواهر العصيمي', rent:4300, status:'paid', maint:240 },
+      { no:'403', tenant:'راكان الدوسري', rent:4700, status:'overdue', maint:260 },
+      { no:'404', tenant:'أمل باوزير', rent:4100, status:'paid', maint:230 },
+      { no:'405', tenant:'سلطان الأحمدي', rent:4400, status:'paid', maint:240 },
+    ]},
+  ];
+
+  const METRICS = [
+    { key:'rent',  label:'الإيجار',  varColor:'--rent',    varSoft:'--rent-soft' },
+    { key:'maint', label:'الصيانة',  varColor:'--maint',   varSoft:'--maint-soft' },
+    { key:'profit',label:'الربح',    varColor:'--profit',  varSoft:'--profit-soft' },
+    { key:'over',  label:'المتأخر',  varColor:'--overdue', varSoft:'--overdue-soft' },
+  ];
+
+  function totals(units){
+    const rent = units.reduce((s,u)=>s+u.rent,0);
+    const maint = units.reduce((s,u)=>s+u.maint,0);
+    const over = units.reduce((s,u)=>s+(u.status==='overdue'?u.rent:0),0);
+    const profit = rent - maint - over;
+    return { rent, maint, over, profit };
+  }
+
+  buildings.forEach(b => b.totals = totals(b.units));
+  const portfolio = buildings.reduce((acc,b)=>{
+    acc.rent += b.totals.rent; acc.maint += b.totals.maint;
+    acc.over += b.totals.over; acc.profit += b.totals.profit;
+    return acc;
+  }, { rent:0, maint:0, over:0, profit:0 });
+
+  // ---------- Legend ----------
+  const legendEl = document.getElementById('legend');
+  legendEl.innerHTML = METRICS.map(m =>
+    `<span class="item"><span class="swatch" style="background:var(${m.varColor})"></span>${m.label}</span>`
+  ).join('');
+
+  // ---------- KPI tiles ----------
+  const kpiDefs = [
+    { m: METRICS[0], value: portfolio.rent,  sub: 'إجمالي الإيجارات الشهرية' },
+    { m: METRICS[1], value: portfolio.maint, sub: 'تكلفة الصيانة الشهرية' },
+    { m: METRICS[2], value: portfolio.profit,sub: 'صافي الربح بعد الصيانة والمتأخرات' },
+    { m: METRICS[3], value: portfolio.over,  sub: 'مبالغ متأخرة على المستأجرين' },
+  ];
+  document.getElementById('kpiGrid').innerHTML = kpiDefs.map(k => `
+    <div class="kpi" style="--tone:var(${k.m.varColor})">
+      <div class="lbl"><span class="dot"></span>${k.m.label}</div>
+      <div class="val num">${SAR(k.value)}</div>
+      <div class="sub">${k.sub}</div>
+    </div>
+  `).join('');
+
+  // ---------- Overview chart (small multiples, shared scale) ----------
+  const sharedMax = Math.max(...buildings.flatMap(b => METRICS.map(m => b.totals[m.key==='over'?'over':m.key])));
+  const CHART_H = 190;
+
+  function barGroupHTML(totalsObj, max){
+    return METRICS.map(m => {
+      const raw = totalsObj[m.key];
+      const h = Math.max(2, Math.round((raw/max) * (CHART_H-6)));
+      return `<div class="bar" style="height:${h}px; --bar-color:var(${m.varColor})" title="${m.label}: ${SAR(raw)}"></div>`;
+    }).join('');
+  }
+
+  const overviewEl = document.getElementById('overviewChart');
+  const axisLabels = `<div class="axis-labels"><span>٠</span><span class="num">${SAR(Math.round(sharedMax/2))}</span><span class="num">${SAR(sharedMax)}</span></div>`;
+  overviewEl.innerHTML = axisLabels + buildings.map(b => `
+    <div class="chart-group">
+      <div class="bars">${barGroupHTML(b.totals, sharedMax)}</div>
+      <div class="group-label">${b.name}</div>
+    </div>
+  `).join('');
+
+  // ---------- Buildings list ----------
+  const iconCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+  const iconWarn = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>`;
+
+  function chipHTML(m, value){
+    return `<span class="chip" style="--tone:var(${m.varColor}); --tone-soft:var(${m.varSoft})"><span class="dot"></span>${m.label} <b class="num">${SAR(value)}</b></span>`;
+  }
+
+  function buildingHTML(b){
+    const localMax = Math.max(b.totals.rent, b.totals.maint, b.totals.over, b.totals.profit, 1);
+    const overdueCount = b.units.filter(u=>u.status==='overdue').length;
+    const rows = b.units.map(u => `
+      <tr>
+        <td class="num">${u.no}</td>
+        <td>${u.tenant}</td>
+        <td class="num">${SAR(u.rent)}</td>
+        <td>${u.status==='paid'
+              ? `<span class="status paid">${iconCheck}مدفوع</span>`
+              : `<span class="status overdue">${iconWarn}متأخر</span>`}</td>
+        <td class="num">${SAR(u.maint)}</td>
+      </tr>`).join('');
+
+    return `
+    <details class="building" data-search="${(b.name+' '+b.area+' '+b.units.map(u=>u.tenant).join(' ')).toLowerCase()}">
+      <summary>
+        <div class="b-id">
+          <div class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M9 16h1M14 16h1"/></svg></div>
+          <div>
+            <div class="b-name">${b.name}</div>
+            <div class="b-addr">${b.area}</div>
+          </div>
+        </div>
+        <div class="b-meta">
+          <span class="b-units">${b.units.length} شقق${overdueCount ? ` · ${overdueCount} متأخرة` : ''}</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </summary>
+      <div class="b-body">
+        <div class="mini-chart">
+          <div class="chart-scroll">
+            <div class="chart" style="height:120px; min-width:280px;">
+              <div class="axis-labels"><span>٠</span><span class="num">${SAR(Math.round(localMax/2))}</span><span class="num">${SAR(localMax)}</span></div>
+              <div class="chart-group" style="min-width:0; flex:0 0 auto; width:100%;">
+                <div class="bars" style="gap:10px; justify-content:center;">${METRICS.map(m=>{
+                  const raw=b.totals[m.key]; const h=Math.max(2, Math.round((raw/localMax)*114));
+                  return `<div class="bar" style="width:30px; height:${h}px; --bar-color:var(${m.varColor})" title="${m.label}: ${SAR(raw)}"></div>`;
+                }).join('')}</div>
+              </div>
+            </div>
+          </div>
+          <div class="stat-chips">
+            ${METRICS.map(m => chipHTML(m, b.totals[m.key])).join('')}
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="units">
+            <caption>الشقق داخل ${b.name}</caption>
+            <thead><tr>
+              <th>الشقة</th><th>المستأجر</th><th class="num">الإيجار الشهري</th><th>الحالة</th><th class="num">الصيانة الشهرية</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    </details>`;
+  }
+
+  const listEl = document.getElementById('buildingsList');
+  listEl.innerHTML = buildings.map(buildingHTML).join('');
+  document.getElementById('buildingCount').textContent = `${buildings.length} مبانٍ · ${buildings.reduce((s,b)=>s+b.units.length,0)} شقة`;
+  if (buildings.length) listEl.querySelector('details').open = true;
+
+  // ---------- Search ----------
+  const wrapEl = document.getElementById('wrap');
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    listEl.querySelectorAll('.building').forEach(el => {
+      const match = !q || el.dataset.search.includes(q);
+      el.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    wrapEl.classList.toggle('no-results', visible === 0);
+  });
+})();
+</script>
+</body>
+</html>
